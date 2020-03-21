@@ -8,7 +8,7 @@ They are not meant to be combined except maybe in a separate but parallel way.
 In this table let _p_ denotes the number of pictures in the library.
 
 | Method | Execution speed at runtime | Preparation? |
-|--------|----------------------------|------------------------|-------------------|
+|--------|----------------------------|------------------------|
 | Text Embedding + Cosine similarity | _p_ × Cosine Similarity calculation + 1 × model execution | Yes | 
 | Scoring Model | _p_ × model execution | No |
 | Tags + Weighted Tag Similarity | _p_ × Weighted Tag Similarity calculation + 1 × model execution | Yes |

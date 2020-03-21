@@ -3,31 +3,54 @@
 The following algorithms are only sketched out here.
 They are not meant to be combined except maybe in a separate but parallel way.
 
+***
+
 ## Text Embedding + Cosine similarity
 
 ### In advance
 
-* Train a network to generate a text embedding for a given text
-* Train another network to mimic the average embedding of related texts for a given image
-  * Maximize the cosine similarity between averaged text embedding and mimiced embedding
+* Train a model (A) to generate a text embedding for a given text
+* Train a model (B) to mimic the embedding of associated texts for a given picture
+  * Maximize the Cosine Similarity between text embedding and mimiced embedding
 
 ### Preparation
 
-* Generate the mimiced averaged text embeddings for all images on the server and store them in some database
+* Execute B on every picture of the library and store the results in a database
 
 ### At runtime
 
-* Generate the text embedding for the whole current textual context
-* Sort images descending based on cosine similarity to their mimiced embeddings
-* Suggest images in that order
+* Execute A on the associated text
+* Suggest pictures with highest Cosine Similarity between result of A and stored result of B
+
+***
 
 ## Scoring Model
 
 ### In advance
 
-* Train a neural network to guess whether a image belongs to a text
+* Train a model (A) to guess whether a given picture belongs to a given text
 
 ### At runtime
 
-* Use the prepared neural network to predict the probability that the image belongs to the current context for all images on the server
-* Sort all images based on that probability and suggest them in descending order
+* Execute A using the associated text in combination with each picture in the library
+* Suggest pictures with highest result of A
+
+***
+
+## Tags + Weighted Tag Similarity
+
+### In advance
+
+* Train a model (A) to extract the most important tags from a given text
+   * *Problem: Missing samples*
+* Train a model (B) to mimic the tags of the associated text for a given picture
+   * Simple multi-class image classification
+
+### Preparation
+
+* Execute B on every picture of the library and store the tags in a database
+
+### At runtime
+
+* Execute A on the associated text
+* Suggest pictures with highest Weighted Tag Similarity between result of A and stored result of B

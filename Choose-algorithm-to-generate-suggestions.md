@@ -1,7 +1,6 @@
 # Choice
 
-The following algorithms are only sketched out here.
-They are not meant to be combined except maybe in a separate but parallel way.
+For now the development of the extension concentrates on the solution “_Tags + Weighted Tag Similarity_”.
 
 ## Overview
 
